@@ -1,0 +1,96 @@
+[gd_scene load_steps=13 format=3 uid="uid://7s25r672uykn"]
+
+[ext_resource type="Script" uid="uid://b5yln6eoo2nw" path="res://scripts/fisicas.gd" id="1_ltbjr"]
+[ext_resource type="SpriteFrames" path="res://.godot/imported/white_walk_8fps.gif-f8751477fd08ae122f13d0602525ad38.tres" id="2_rv61b"]
+[ext_resource type="Texture2D" uid="uid://bawle2t70yg83" path="res://assets/ball.png" id="2_ubjd2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fe0m"]
+size = Vector2(167, 121)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_floor"]
+friction = 1.5
+
+[sub_resource type="Gradient" id="Gradient_unpgy"]
+colors = PackedColorArray(0.33, 0.52, 0.89, 1, 0.24, 0.35, 0.68, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m8744"]
+gradient = SubResource("Gradient_unpgy")
+width = 1920
+height = 540
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c11y3"]
+size = Vector2(1920, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(1920, 40)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
+bounce = 0.05
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 32.0
+
+[node name="World" type="Node2D"]
+position = Vector2(970, 538)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(0, -150)
+script = ExtResource("1_ltbjr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(-3.4999967, -25.000002)
+scale = Vector2(1.4083323, 1.4588236)
+sprite_frames = ExtResource("2_rv61b")
+animation = &"gif"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(-3.5, -25.5)
+shape = SubResource("RectangleShape2D_3fe0m")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 270)
+physics_material_override = SubResource("PhysicsMaterial_floor")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor"]
+texture = SubResource("GradientTexture2D_m8744")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_c11y3")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-950, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(950, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(0, -520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Ball" type="RigidBody2D" parent="."]
+position = Vector2(320, -200)
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_ball")
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+position = Vector2(1.66893e-05, 1.9788742e-05)
+scale = Vector2(0.51562536, 0.51562494)
+texture = ExtResource("2_ubjd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+shape = SubResource("CircleShape2D_ball")
